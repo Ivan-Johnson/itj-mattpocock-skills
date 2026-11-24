@@ -14,8 +14,10 @@ conversation.
 
 ## Reader
 
-Name the reader before writing: who they are, what they know, what they want.
-`FORMS.md` tabulates the common forms.
+Before drafting, name the form you are writing and read its section in
+`FORMS.md`, or `AGENT-DOCS.md` for anything an agent reads. Then name the
+reader: who they are, what they know, what they want. `FORMS.md` tabulates the
+common forms.
 
 A doc's first lines name its readers, in the repo's audience vocabulary (from
 `AGENTS.md`) when it has one. **Split** when some named reader does not need a
