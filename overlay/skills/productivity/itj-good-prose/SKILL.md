@@ -60,6 +60,9 @@ procedure or rationale goes in a separate doc that links to it.
   prominence.
 * **Co-location.** Keep a concept's definition, rules, and caveats under one
   heading. Duplication repeats a meaning; scattering fragments one.
+* **First use.** Introduce each part where the reader first meets it, by
+  its role, not its name. To show how parts connect, lead with one
+  end-to-end trace, not a diagram or a list of names.
 * **Hierarchy.** Order material by how immediately the reader needs it:
   1. *steps*: what to do, in order;
   2. *in-file reference*, consulted on demand (a flat peer-set is fine);
