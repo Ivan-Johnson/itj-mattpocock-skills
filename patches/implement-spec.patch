@@ -1,6 +1,6 @@
 diff -ruN upstream/skills/engineering/implement-spec/SKILL.md patched/skills/engineering/implement-spec/SKILL.md
---- upstream/skills/engineering/implement-spec/SKILL.md	2026-11-22 19:50:19.706038836 -0500
-+++ patched/skills/engineering/implement-spec/SKILL.md	2026-11-22 19:50:54.473323656 -0500
+--- upstream/skills/engineering/implement-spec/SKILL.md	2026-12-04 10:37:38.266512831 -0500
++++ patched/skills/engineering/implement-spec/SKILL.md	2026-12-04 10:37:38.266512831 -0500
 @@ -24,18 +24,18 @@
  
  2. (optional) Use an **exploration subagent** to conduct any exploration required by the tickets - relevant codebase files or external documentation. Ensure the exploration subagent can save files - it should save its markdown notes in a directory outside the repo, accessible by all future subagents. This lets **implementer subagents** focus on implementation rather than exploration.
@@ -24,5 +24,5 @@ diff -ruN upstream/skills/engineering/implement-spec/SKILL.md patched/skills/eng
 -7. Once all tickets are complete, call the Skill tool with `code-review` on the integration branch. Fix all issues raised by the code review in a single fresh **implementer subagent**.
 +7. Once all tickets are complete, call the Skill tool with `code-review` on the integration branch. Fix all issues raised by the code review in a single fresh **implementer subagent**, landed as one more commit.
  
- 8. If a draft PR exists, mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch.
+ 8. If a draft PR exists, rewrite its body (keeping the closing references), comment the code review's reports on it and mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch.
  

@@ -3,11 +3,11 @@
     "mattpocock_skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1793456610,
-        "narHash": "sha256-3vhd77xfZjKUYJsIwPFevIZPUAzUgZXr0RYj5NQrBwk=",
+        "lastModified": 1796398094,
+        "narHash": "sha256-zoIwbRe/mHqp5M4cYfa9uqDB/6KBMBpUo1zzZ0uGkzA=",
         "owner": "mattpocock",
         "repo": "skills",
-        "rev": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
+        "rev": "64dedfb8f9e7fa11ecdac4d0a3d11f26feabb390",
         "type": "github"
       },
       "original": {
