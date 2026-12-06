@@ -1,6 +1,18 @@
+diff -ruN upstream/skills/engineering/prototype/LOGIC.md patched/skills/engineering/prototype/LOGIC.md
+--- upstream/skills/engineering/prototype/LOGIC.md	2026-12-06 18:45:53.911305196 -0500
++++ patched/skills/engineering/prototype/LOGIC.md	2026-12-06 18:45:53.940304809 -0500
+@@ -55,7 +55,7 @@
+ 
+ ### 5. Capture the answer and the prototype
+ 
+-Once the prototype has answered its question, capture the answer, then capture the prototype the way the [SKILL](SKILL.md) describes. The logic-specific mapping: the validated reducer / machine / function set lifts into the real module (the decision, absorbed); the HTML shell rides along to the throwaway branch that keeps the prototype as a primary source, and being one self-contained file, it stays trivially re-runnable there.
++Once the prototype has answered its question, capture the answer, then capture the prototype the way the [SKILL](SKILL.md) describes. The logic-specific mapping: the validated reducer / machine / function set lifts into the real module (the decision, absorbed); the HTML shell stays on the prototype's git branch, the primary source, and being one self-contained file, it stays trivially re-runnable there.
+ 
+ ## Anti-patterns
+ 
 diff -ruN upstream/skills/engineering/prototype/SKILL.md patched/skills/engineering/prototype/SKILL.md
---- upstream/skills/engineering/prototype/SKILL.md	2026-12-04 10:37:06.505774291 -0500
-+++ patched/skills/engineering/prototype/SKILL.md	2026-12-04 10:37:06.535774988 -0500
+--- upstream/skills/engineering/prototype/SKILL.md	2026-12-06 18:45:53.911305196 -0500
++++ patched/skills/engineering/prototype/SKILL.md	2026-12-06 18:46:04.973157703 -0500
 @@ -1,6 +1,6 @@
  ---
  name: prototype
@@ -9,7 +21,7 @@ diff -ruN upstream/skills/engineering/prototype/SKILL.md patched/skills/engineer
  ---
  
  # Prototype
-@@ -13,14 +13,18 @@
+@@ -13,14 +13,15 @@
  
  - **"Does this logic / state model feel right?"** → read [LOGIC.md](LOGIC.md).
  - **"What should this look like?"** → read [UI.md](UI.md).
@@ -19,7 +31,7 @@ diff -ruN upstream/skills/engineering/prototype/SKILL.md patched/skills/engineer
 +The three branches produce very different artifacts, so getting this wrong wastes the whole prototype. If the question is genuinely ambiguous and the user isn't reachable, default to whichever branch better matches the surrounding code (a backend module → logic; a page or component → UI) and state the assumption at the top of the prototype.
  
 -## Rules that apply to both
-+## Rules that apply to all branches
++## Rules for every prototype
  
 -1. **Throwaway from day one, and clearly marked as such.** Locate the prototype code close to where it will actually be used (next to the module or page it's prototyping for) so context is obvious, but name it so a casual reader can see it's a prototype, not production. For throwaway UI routes, obey whatever routing convention the project already uses; don't invent a new top-level structure.
 -2. **Trivial to run.** A UI prototype starts from one command in the project's task runner: `pnpm <name>`, `python <path>`, `bun <path>`, etc. A logic demo is a single HTML file the user double-clicks. Either way, no thinking required to start it.
@@ -27,12 +39,29 @@ diff -ruN upstream/skills/engineering/prototype/SKILL.md patched/skills/engineer
 -4. **Skip the polish.** No tests, no error handling beyond what makes the prototype _runnable_, no abstractions. The point is to learn something fast.
 -5. **Surface the state.** After every action (logic) or on every variant switch (UI), print or render the full relevant state so the user can see what changed.
 -6. **Capture it when done.** Fold any validated decision into the real code, then capture the prototype itself as a **primary source**: commit it to a throwaway branch, out of main, and leave a context pointer to that branch on the implementation issue. Capture the answer too (the verdict and the question it settled) in the issue or a commit. The main branch keeps only the validated decision.
++* **Throwaway from day one, on its own git branch.** Build the prototype on a git branch `prototype-<question-slug>`, cut from the integration branch. It never lands: the user archives it instead, so keep it, unmerged, until they have. Within it, locate the code close to where it will actually be used (next to the module or page it's prototyping for) so context is obvious, but name it so a casual reader can see it's a prototype, not production. For throwaway UI routes, obey whatever routing convention the project already uses; don't invent a new top-level structure.
 +* **Trivial to run.** A UI prototype starts from one command in the project's task runner: `pnpm <name>`, `python <path>`, `bun <path>`, etc. A logic demo is a single HTML file the user double-clicks. Either way, no thinking required to start it.
 +* **No persistence by default.** State lives in memory. Persistence is the thing the prototype is _checking_, not something it should depend on. If the question explicitly involves a database, hit a scratch DB or a local file with a clear "PROTOTYPE, wipe me" name.
 +* **Skip the polish.** No tests, no error handling beyond what makes the prototype _runnable_, no abstractions. The point is to learn something fast.
 +* **Surface the state.** After every action (logic) or on every variant switch (UI), print or render the full relevant state so the user can see what changed.
-+
-+## Rules that apply to only LOGIC and UI branches
-+
-+* **Throwaway from day one, and clearly marked as such.** Locate the prototype code close to where it will actually be used (next to the module or page it's prototyping for) so context is obvious, but name it so a casual reader can see it's a prototype, not production. For throwaway UI routes, obey whatever routing convention the project already uses; don't invent a new top-level structure.
-+* **Capture it when done.** Fold any validated decision into the real code, then capture the prototype itself as a **primary source**: commit it to a throwaway branch, out of main, and leave a context pointer to that branch on the implementation issue. Capture the answer too (the verdict and the question it settled) in the issue or a commit. The main branch keeps only the validated decision.
++* **Capture it when done.** The prototype's git branch is a **primary source**: commit the prototype there with its answer (the verdict and the question it settled) at the top of the prototype. Then hand that git branch to the user to archive, by giving them the push that hides it from a default fetch: `git push origin prototype-<question-slug>:refs/archive/prototype-<question-slug>`. Leave a context pointer to `refs/archive/prototype-<question-slug>` on the implementation issue. Fold the validated decision into the real code on an ordinary git branch; the integration branch keeps only that decision.
+diff -ruN upstream/skills/engineering/prototype/UI.md patched/skills/engineering/prototype/UI.md
+--- upstream/skills/engineering/prototype/UI.md	2026-12-06 18:45:53.911305196 -0500
++++ patched/skills/engineering/prototype/UI.md	2026-12-06 18:45:53.941304796 -0500
+@@ -97,12 +97,12 @@
+ 
+ ### 6. Capture the answer and clean up
+ 
+-Once a variant has won, capture the answer (which variant and why), then capture the prototype the way the [SKILL](SKILL.md) describes. Fold the winner into the real code and move the rest onto the throwaway branch, not into main:
++Once a variant has won, capture the answer (which variant and why), then capture the prototype the way the [SKILL](SKILL.md) describes. Fold only the winner into the real code:
+ 
+-- **Sub-shape A**: fold the winner into the existing page; drop the losing variants and the switcher from main.
+-- **Sub-shape B**: promote the winning variant to a real route; drop the throwaway route and the switcher from main.
++- **Sub-shape A**: fold the winner into the existing page, without the losing variants or the switcher.
++- **Sub-shape B**: promote the winning variant to a real route, without the throwaway route or the switcher.
+ 
+-The full set of variants is the primary source, so it lands on the throwaway branch, not the bin, since variant components and the switcher left in the main branch rot fast and confuse the next reader.
++The full set of variants is the primary source, so it stays on the prototype's git branch, since variant components and the switcher in the real code rot fast and confuse the next reader.
+ 
+ ## Anti-patterns
+ 

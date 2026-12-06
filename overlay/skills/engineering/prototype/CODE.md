@@ -32,18 +32,9 @@ checked later — whether you're returning to it AFK or handing off to another s
 
 ### 2. Draft the prototype
 
-The prototype's location and build wiring come from `docs/prototypes.md` at the project's top
-level (a [template](prototype-doc-template-rust.md) for rust projects is included with this skill).
-If the file is missing, stop and tell the user: the prototype area and its build wiring are a
-project convention, and the user must create `docs/prototypes.md` before code prototypes can
-proceed.
-
-A prototype is **independent**: it depends only on the real project modules and the standard
-library, never on another prototype — see `docs/prototypes.md` for how the project enforces this.
-
-If a prototype wants to reuse what another prototype defines, that's a sign the two questions
-belong in one prototype. Ask the user to **merge** them; if the user isn't available, **copy** the
-code instead. A copy is cheaper than a wrong dependency in throwaway code.
+Write the prototype on its own git branch, as the [SKILL](SKILL.md) describes, wherever the
+project's check command already compiles it: a new module beside the one it prototypes, or a new
+crate in the workspace.
 
 Produce **candidate options** (the signature variants, struct shapes, module boundaries, usage
 sketches) that the question is choosing between, not a single answer. **Each candidate must compile
@@ -51,9 +42,8 @@ on its own.** A candidate that doesn't is a *rejected option*, not a finding: de
 out and note the reason next to the question from step 1. The prototype as a whole stays green; a
 failed build is a record, not a resident.
 
-Run the project's default check command (which compiles all prototypes) in a tight loop until the
-code compiles cleanly and you can point at the specific type, function, or macro expansion that
-proves the answer.
+Run the project's check command in a tight loop until the code compiles cleanly and you can point at
+the specific type, function, or macro expansion that proves the answer.
 
 The compile check is a **precondition for the next step** — it confirms the design is *coherent*,
 but it does not confirm that the human actually wants this design.
@@ -87,10 +77,7 @@ AFK) doesn't have to re-derive it:
 This is the [surface the state](SKILL.md) rule adapted for code: the *answer* is the state, and it
 lives in the code.
 
-Per the [SKILL](SKILL.md), the prototype itself is a primary source. Since it lives on `main`
-(build-flag-gated), it's already captured in place — no throwaway branch. The answer is recorded in
-the decision commit (and the tracker, if there is one). When the design question closes, the
-prototype subdirectory may be deleted. Git history keeps it recoverable.
+Then capture the prototype's git branch as the [SKILL](SKILL.md) describes.
 
 ## Anti-patterns
 
@@ -109,12 +96,4 @@ prototype subdirectory may be deleted. Git history keeps it recoverable.
   exact constraints (lifetimes, trait bounds, generics) that the prototype exists to surface.
 
 * **Don't generalize.** The prototype answers *one* question. No "what if we later want X." If a
-  follow-up question arises, it's a new prototype (a new subdirectory in the same area).
-
-* **Don't link into the primary target.** The project's `docs/prototypes.md` describes how the
-  build keeps prototypes out of the primary target. A throwaway mistake must not ship as
-  production.
-
-* **Don't let the prototype area grow past the active question set.** Subdirectories for closed
-  questions are throwaway. Delete them when the question closes, or leave them only when their git
-  history is the capture (see step 4).
+  follow-up question arises, it's a new prototype, on its own git branch.
