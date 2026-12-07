@@ -22,7 +22,7 @@ diff -ruN upstream/skills/engineering/implement-spec/SKILL.md patched/skills/eng
 +6. If this changes the **frontier** of available tickets, kick off more **implementer subagents** to work on the new tickets. This allows for maximum concurrency. When an implementer reports a cross-cutting bug or prefactor outside its ticket, assign it to exactly one implementer, or land it as a small fix on the integration branch before the next launch, and tell the others it is owned.
  
 -7. Once all tickets are complete, call the Skill tool with `code-review` on the integration branch. Fix all issues raised by the code review in a single fresh **implementer subagent**.
-+7. Once all tickets are complete, call the Skill tool with `code-review` on the integration branch. Fix all issues raised by the code review in a single fresh **implementer subagent**, landed as one more commit.
++7. Once all tickets are complete, call the Skill tool with `code-review` on the integration branch. Fix all issues raised by the code review in a single fresh **implementer subagent**, landed as fixups of the ticket commits they fix (`git commit --fixup <commit>`) while the integration branch is unpushed, or as one more commit once a draft PR has pushed it.
  
  8. If a draft PR exists, rewrite its body (keeping the closing references), comment the code review's reports on it and mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch.
  
