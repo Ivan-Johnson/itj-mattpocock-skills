@@ -65,5 +65,12 @@
                                         work = default;
                                 }
                         );
+
+                        # `personal` and `work` are `default`, so building it builds every package,
+                        # and build-release can skip its `nix build`.
+                        checks = forAllSystems (system: {
+                                package = self.packages.${system}.default;
+                        });
+                        lib.itjBuildRelease.checksCoverBuild = true;
                 };
 }
