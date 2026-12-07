@@ -8,6 +8,12 @@
                         url = "github:mattpocock/skills";
                         flake = false;
                 };
+
+                # Only for the dev shell, which `dotfiles-update` runs `lock-update` and `git push` in.
+                itj_dev_tools = {
+                        url = "git+https://github.com/Ivan-Johnson/DevTools.git?ref=refs/heads/mainline";
+                        inputs.nixpkgs.follows = "nixpkgs";
+                };
         };
 
         outputs =
@@ -15,6 +21,7 @@
                         self,
                         nixpkgs,
                         mattpocock_skills,
+                        itj_dev_tools,
                 }:
                 let
                         forAllSystems = nixpkgs.lib.genAttrs [
@@ -25,6 +32,9 @@
                         ];
                 in
                 {
+                        # DevTools supports only x86_64-linux.
+                        devShells.x86_64-linux.default = itj_dev_tools.devShells.x86_64-linux.default;
+
                         # The upstream tree with `patches/*.patch` applied and `overlay/` copied on top.
                         # Fails to build if a patch no longer applies or an overlay file now exists
                         # upstream, so upstream changes that conflict with ours can't be missed.

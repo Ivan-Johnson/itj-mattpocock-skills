@@ -1,5 +1,26 @@
 {
   "nodes": {
+    "itj_dev_tools": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796601725,
+        "narHash": "sha256-77yvlrJwdkxMyRZ/ta2nTAZeKR0St5CIYVqczeaX9uk=",
+        "ref": "refs/heads/mainline",
+        "rev": "6c373a15546a64668eded9a809f05b93d65df7b0",
+        "revCount": 2852,
+        "type": "git",
+        "url": "https://github.com/Ivan-Johnson/DevTools.git"
+      },
+      "original": {
+        "ref": "refs/heads/mainline",
+        "type": "git",
+        "url": "https://github.com/Ivan-Johnson/DevTools.git"
+      }
+    },
     "mattpocock_skills": {
       "flake": false,
       "locked": {
@@ -32,6 +53,7 @@
     },
     "root": {
       "inputs": {
+        "itj_dev_tools": "itj_dev_tools",
         "mattpocock_skills": "mattpocock_skills",
         "nixpkgs": "nixpkgs"
       }
