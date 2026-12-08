@@ -2,7 +2,7 @@
         description = "mattpocock/skills with Ivan's changes applied on top";
 
         inputs = {
-                nixpkgs.url = "nixpkgs/nixos-26.05";
+                nixpkgs.url = "nixpkgs/nixos-26.11";
 
                 mattpocock_skills = {
                         url = "github:mattpocock/skills";
