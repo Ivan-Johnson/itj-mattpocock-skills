@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797117961,
-        "narHash": "sha256-ebn4rN1TNTvOZARa05RUHiAMmAAX0Ma0sawYGnRNMGk=",
+        "lastModified": 1797318971,
+        "narHash": "sha256-wKqRZa+g8LUnl8pG+KuzkrthQbkx5B0HzYAf6Y4mmBA=",
         "ref": "refs/heads/mainline",
-        "rev": "53f447fc77d85a938c6c4771721691e10b65b197",
-        "revCount": 2864,
+        "rev": "360934efc0bc791ed39f0e4638705acc626e982d",
+        "revCount": 2866,
         "type": "git",
         "url": "https://github.com/Ivan-Johnson/DevTools.git"
       },
@@ -24,11 +24,11 @@
     "mattpocock_skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1797195124,
-        "narHash": "sha256-TQ9u761p/w+030/ALl6zd4IPZ/LRiMHJ8NQYOMSLBE0=",
+        "lastModified": 1797266246,
+        "narHash": "sha256-XxZJxw/ZTwsyE2tGZcrIAKC0RB3VWcmFxRe2nCW5Bro=",
         "owner": "mattpocock",
         "repo": "skills",
-        "rev": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf",
+        "rev": "665a2d04a818b88e57e5f535f958794134857c25",
         "type": "github"
       },
       "original": {
@@ -39,11 +39,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1797089183,
-        "narHash": "sha256-xnDxh/L4PLj+cYEfC4Otfi7O0VabGMHUmFxlcRqAgJc=",
-        "rev": "ff8c1669a92f2e940794464130164ea73ed8c9a6",
+        "lastModified": 1797125402,
+        "narHash": "sha256-zthlNohAiYfM/EOSXtqqRsLdQXLPrEfDPJIWmUe1lFk=",
+        "rev": "93e159b2eb4521db5e8710e175eec9cbbe4043c5",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.2320.ff8c1669a92f/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.2421.93e159b2eb45/nixexprs.tar.zst"
       },
       "original": {
         "id": "nixpkgs",
